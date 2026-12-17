@@ -1,0 +1,8 @@
+allowBuilds:
+  esbuild: true
+  tesseract.js: true
+nodeLinker: isolated
+verifyDepsBeforeRun: false
+onlyBuiltDependencies:
+  - esbuild
+  - tesseract.js

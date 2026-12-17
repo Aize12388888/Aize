@@ -1,0 +1,45 @@
+{
+  "name": "maodie",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n app,worker -c cyan,magenta \"next dev -H 127.0.0.1\" \"tsx scripts/worker.ts\"",
+    "build": "next build",
+    "start": "concurrently -k -n app,worker -c cyan,magenta \"next start -H 127.0.0.1\" \"tsx scripts/worker.ts\"",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "ocr:setup": "tsx scripts/setup-ocr.ts",
+    "ocr:smoke": "tsx scripts/ocr-smoke.ts",
+    "ocr:pdf-smoke": "tsx scripts/ocr-pdf-smoke.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "tsx scripts/e2e.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.0.13",
+    "lucide-react": "^1.64.0",
+    "mammoth": "^1.13.0",
+    "next": "^16.5.1",
+    "pdfjs-dist": "^6.4.299",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tesseract.js": "^7.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "concurrently": "^10.0.6",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.5"
+  }
+}
